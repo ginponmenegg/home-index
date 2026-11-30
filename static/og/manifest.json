@@ -26,6 +26,9 @@
  "fudosan-shutokuzei-chuko": {
   "title": "中古住宅の不動産取得税は、0円になることが多い。ならないのはどんな家か"
  },
+ "furuya-tsuki-tochi-kaitai": {
+  "title": "古家付き土地を買う前に。解体は誰の負担か、更地渡しとの違い、1月1日で変わる固定資産税"
+ },
  "hatazaochi-fuseikei-kouteisa": {
   "title": "旗竿地・不整形地・高低差のある土地は何点下がるか。旗竿地は竿の幅4mが分かれ目です"
  },
@@ -58,6 +61,9 @@
  },
  "joho-jusokudo": {
   "title": "情報充足度。調べていないことを、悪い点にも良い点にもしない"
+ },
+ "jouto-sonshitsu-kurikoshi-koujo": {
+  "title": "家を売って損が出たら。譲渡損失の損益通算と繰越控除は、買い替える型とローンが残る型の2つ"
  },
  "jutaku-kounyu-shindan-muryou": {
   "title": "住宅購入の診断を、無料で自分でする。公的データで分かること、分からないこと"
@@ -143,11 +149,20 @@
  "nakai-gyousha-ni-kiku-koto": {
   "title": "不動産屋に聞くことリスト。1枚の書類を頼むほうが、10個の質問より早い"
  },
+ "nouchi-maizou-bunkazai-chakkou": {
+  "title": "地目が畑の土地、埋蔵文化財包蔵地の土地。買っても着工できない期間を農地法と文化財保護法で見る"
+ },
+ "sankaidate-boka-koudo-chiku": {
+  "title": "その土地に3階建ては建つか。低層地域の10m、北側斜線と高度地区、日影、準防火地域の順に見る"
+ },
  "setback-2kou-douro": {
   "title": "セットバックとは。2項道路の家は、下がった部分が敷地面積から外れ、固定資産税は申告で非課税に"
  },
  "setsudou-2m-saikenchiku": {
   "title": "敷地は道路に2m以上。足りないと、建て替えができません"
+ },
+ "shido-mochibun-kussaku-shoudaku": {
+  "title": "私道に面した家・土地を買う前に。持分、通行・掘削の承諾書、承諾が無いときの民法の規定"
  },
  "shigaika-chosei-kuiki": {
   "title": "市街化調整区域は建てられないのか。原則、許可が要ります"
