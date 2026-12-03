@@ -20,6 +20,9 @@
  "chuko-shohiyou-uchiwake": {
   "title": "中古戸建の諸費用は物件価格の何%か。3,180万円で内訳を全部出しました"
  },
+ "chumon-jutaku-hontai-igai-hiyou": {
+  "title": "注文住宅の「本体価格」に入らない費用。付帯工事・外構・地盤改良を、見積書と請負契約書のどこで見るか"
+ },
  "dosha-saigai-keikai-kuiki": {
   "title": "土砂災害警戒区域と特別警戒区域の違い（イエローゾーンとレッドゾーン）"
  },
@@ -134,6 +137,9 @@
  "mansion-kanri-15ten": {
   "title": "マンションの100点中15点は管理です。ただし見ているのは積立金の水準だけです"
  },
+ "mansion-kanri-keikaku-nintei": {
+  "title": "マンションの管理計画認定とは。基準、5年ごとの更新、買う人に効くフラット35と固定資産税"
+ },
  "mansion-kanrihi-takai": {
   "title": "マンションの管理費が高いかどうかは、金額では決まりません"
  },
@@ -160,6 +166,9 @@
  },
  "setsudou-2m-saikenchiku": {
   "title": "敷地は道路に2m以上。足りないと、建て替えができません"
+ },
+ "shakuchiken-kau-mae": {
+  "title": "借地権の家・マンションを買う前に。旧法か新法か、定期借地か、地主の承諾が要る場面を条文で見る"
  },
  "shido-mochibun-kussaku-shoudaku": {
   "title": "私道に面した家・土地を買う前に。持分、通行・掘削の承諾書、承諾が無いときの民法の規定"
@@ -214,6 +223,9 @@
  },
  "tsunagi-yushi-risoku": {
   "title": "注文住宅のつなぎ融資。利息は住宅ローンとは別にかかります"
+ },
+ "tsunami-takashio-shinsui-soutei": {
+  "title": "津波と高潮の浸水想定区域。洪水とどう違い、重要事項説明で何が説明され、何が説明されないか"
  },
  "yokoku-koukoku-kakaku-mitei": {
   "title": "「価格未定」の予告広告で分かること。本広告までは申込みできません"
