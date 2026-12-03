@@ -5007,7 +5007,9 @@ def metrics_page():
             f'<span class="d">{d.month}/{d.day}<small>（{wd[d.weekday()]}）</small></span>'
             f'<span class="b"><i style="width:{dn / diag_max * 100:.0f}%"></i></span>'
             f'<span class="n">{dn}</span>'
-            f'<span class="o">開いた {vals.get("browser", 0)}・記事 {vals.get("view_guide", 0)}</span>'
+            # 記事はブラウザで開かれた数（h_view_guide）。view_guide は名乗らない
+            # 巡回が混ざり、検索からの流入と桁が合わない（2026-12-03）。
+            f'<span class="o">開いた {vals.get("browser", 0)}・記事 {vals.get("h_view_guide", 0)}</span>'
             f'</summary>'
             + (f'<ul>{items}</ul>' if items else
                '<p class="sub" style="margin:6px 0 0">記録はありません</p>')
@@ -5100,7 +5102,8 @@ table.mx-ev thead th{{font-size:12px;color:#64748b;font-weight:600}}
  {form_miss}
 
  <h2 style="margin:26px 0 0">日ごと</h2>
- <p class="sub" style="margin:0 0 4px">棒は診断の件数。押すと、その日の内訳が開きます。</p>
+ <p class="sub" style="margin:0 0 4px">棒は診断の件数。押すと、その日の内訳が開きます。
+  右の「開いた」はトップ、「記事」は解説記事が、ブラウザで開かれた回数です（巡回を除く。記事は2026-11-01から）。</p>
  {"".join(day_rows)}
 
  <h2 style="margin:26px 0 0">項目ごと</h2>

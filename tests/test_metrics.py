@@ -200,6 +200,20 @@ def test_the_pixel_sets_no_cookie(env):
     assert "Set-Cookie" not in r.headers
 
 
+def test_the_daily_row_counts_articles_opened_in_a_browser(env):
+    """日ごとの行の「記事」は、ブラウザで開かれた数（h_view_guide）。
+
+    サーバーが返した数（view_guide）には、名乗らない巡回が混ざる。
+    """
+    for _ in range(7):
+        env.metrics.bump("view_guide")
+    for _ in range(2):
+        env.metrics.bump("h_view_guide")
+    c = env.app.app.test_client()
+    h = c.get("/metrics?key=ひみつ").get_data(as_text=True)
+    assert "・記事 2</span>" in h
+    assert "・記事 7</span>" not in h
+
 def test_the_page_is_closed_without_the_key(env):
     c = env.app.app.test_client()
     assert c.get("/metrics").status_code == 404
