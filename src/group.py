@@ -7,7 +7,7 @@
 ■決まりごと（本体の中立の約束と対になっている）
 - 採点のコード（scoring / pipeline ほか）は、このモジュールを import しない
   （tests/test_group.py で固定）。広告で点数が変わる経路を持たない。
-- 広告であることを、ページの頭と、リンクの1つずつに書く（景品表示法の
+- 広告であることを、広告の見出しと、リンクの1つずつに書く（景品表示法の
   ステルスマーケティング規制）。リンクには rel="sponsored nofollow" を付ける。
 - 保険は「見積もりサービスの広告」まで。保険の募集・比較・推奨はしない。
   住宅ローンも「比較サービスの広告」まで。申込みの取り次ぎはしない。
@@ -144,14 +144,12 @@ def enabled() -> bool:
     return bool(offers())
 
 
-AD_NOTE = ("このページは HOME INDEX のグループのサービスです。成果報酬型の広告を"
-           "含みます。広告の掲載と報酬は、診断の点数に関係しません。")
+# ページの頭の「グループのサービスです…」の注記は、2026-12-07 にユーザーの判断で外した。
+# 広告の印（見出しの「（広告）」、カードの「広告」、ボタンの「（広告）」）は残す。
 
 CSS = """
 .gad{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;
   border:1px solid #8A6512;color:#8A6512;border-radius:5px;padding:1px 6px;margin-right:6px}
-.gnote{background:#FBF6EA;border-left:3px solid #8A6512;border-radius:6px;
-  padding:10px 12px;font-size:13px;line-height:1.8;color:#5b4410;margin:0 0 14px}
 .gcard{border:1px solid #E1E5EB;border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff}
 .gcard h3{margin:0 0 6px;font-size:16px}
 .gcard p{margin:0 0 10px;font-size:14px;line-height:1.8}

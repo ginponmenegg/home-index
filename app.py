@@ -4230,8 +4230,7 @@ def services_hub():
                   f'（{esc(referral_mod.area_label())}）</b><span>提携の不動産会社を'
                   'ご案内します。広告ではなく、ご本人の申込みでつなぐ窓口です。'
                   f'{esc(referral_mod.fee_line(referral_mod.partners()))}</span></a>')
-    body = (f'<p class="gnote"><span class="gad">広告を含みます</span>{group_mod.AD_NOTE}</p>'
-            "<p>家を買うまでと、買ったあとに要る手続きのうち、比べて選ぶものを"
+    body = ("<p>家を買うまでと、買ったあとに要る手続きのうち、比べて選ぶものを"
             "まとめました。何を確かめればよいかを先に書き、そのあとに見積もりや"
             "比較のサービスを載せています。</p>"
             f'<div class="gcats">{cats}{soudan}</div>'
@@ -4258,8 +4257,7 @@ def services_category(cat):
         f'<a href="{esc(href)}">{esc(lt)} →</a></li>'
         for t, d, href, lt in c["checks"])
     cards = "".join(group_mod.offer_card(o) for o in group_mod.offers(cat))
-    body = (f'<p class="gnote"><span class="gad">広告を含みます</span>{group_mod.AD_NOTE}</p>'
-            f'<p>{esc(c["lead"])}</p>'
+    body = (f'<p>{esc(c["lead"])}</p>'
             "<h2>比べる前に確かめること</h2>"
             f'<ul class="gchk">{checks}</ul>'
             "<h2>見積もり・比較のサービス（広告）</h2>"

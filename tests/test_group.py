@@ -4,7 +4,7 @@
 本体の中立の約束と対になる決まりを固定する。
 - 採点のコードは、広告のモジュールを知らない
 - 広告のリンクが無ければ、ページも導線も出ない
-- 広告であることを、ページの頭とリンクごとに書く。rel="sponsored"
+- 広告であることを、広告の見出しとリンクごとに書く。rel="sponsored"
 - /go/ は件数だけ数えて送る。巡回させない
 """
 import json
@@ -124,7 +124,7 @@ def test_an_insecure_link_is_not_shown(on):
 
 def test_the_hub_says_it_has_ads_and_lists_live_categories(on):
     h = _client().get("/services").get_data(as_text=True)
-    assert "広告を含みます" in h
+    assert "グループのサービスです" not in h
     assert "診断の点数に関係しません" in h
     assert 'href="/services/chumon"' in h and 'href="/services/loan"' in h
     assert 'href="/services/hoken"' not in h
@@ -132,7 +132,9 @@ def test_the_hub_says_it_has_ads_and_lists_live_categories(on):
 
 def test_each_ad_link_is_marked_and_sponsored(on):
     h = _client().get("/services/chumon").get_data(as_text=True)
-    assert "広告を含みます" in h
+    assert "グループのサービスです" not in h
+    assert "見積もり・比較のサービス（広告）" in h
+    assert "のサイトへ（広告）</a>" in h
     assert '<span class="gad">広告</span>見本の家づくり一括請求' in h
     assert 'rel="sponsored nofollow noopener"' in h
     assert 'href="/go/chumon_a?from=page"' in h
