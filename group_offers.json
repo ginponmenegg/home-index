@@ -1,12 +1,24 @@
 {
-  "_note": "HOME INDEX 住まいのサービスに載せる広告（成果報酬型・ASP）。url にASPの管理画面で発行されたリンク（https）を入れたものだけが表に出る。category は chumon（注文住宅）・loan（住宅ローン）・hoken（火災保険）のどれか。1つも url が無ければ、住まいのサービスのページも本体からの導線も出ない。name は画面に出る名前、advertiser は広告主、note は1〜2文の説明（数字や『おすすめ』『No.1』は書かない）。",
+  "_note": "HOME INDEX 住まいのサービスに載せる広告（成果報酬型・ASP）。url にASPの管理画面で発行されたリンク（https）を入れたものだけが表に出る。category は chumon（注文住宅）・loan（住宅ローン）・hoken（火災保険）のどれか。1つも url が無ければ、住まいのサービスのページも本体からの導線も出ない。name は画面に出る名前、advertiser は広告主、note は1〜2文の説明（数字や『おすすめ』『No.1』は書かない）。pixel はASPのリンクコードに付いている表示計測の画像（1×1）の src。あれば住まいのサービスの分野のページのカードにだけ置く（本体の画面の導線には置かない）。",
   "_example": {
     "key": "chumon_example",
     "category": "chumon",
     "name": "（サービス名）",
     "advertiser": "（広告主の会社名）",
     "note": "複数の会社に、間取りの提案と見積もりをまとめて請求できるサービスです。",
-    "url": ""
+    "url": "",
+    "pixel": ""
   },
-  "offers": []
+  "offers": [
+    {
+      "key": "loan_mogecheck",
+      "category": "loan",
+      "name": "モゲチェック",
+      "advertiser": "株式会社MFS",
+      "note": "条件を入力すると、複数の銀行の中から住宅ローンの提案が届くオンラインのサービスです。申込みの代行は、一部の金融機関が対象です。",
+      "url": "https://h.accesstrade.net/sp/cc?rk=0100pi8z00p3pn",
+      "pixel": "https://h.accesstrade.net/sp/rr?rk=0100pi8z00p3pn",
+      "added": "2026-12-07"
+    }
+  ]
 }

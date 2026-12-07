@@ -59,14 +59,54 @@ def test_the_scoring_code_does_not_know_the_ads():
             assert "group" not in src.replace("groups", ""), name
 
 
-def test_the_repository_ships_with_no_ad():
+@pytest.fixture
+def off(tmp_path, monkeypatch):
+    from src import group
+    conf = tmp_path / "offers.json"
+    conf.write_text(json.dumps({"offers": []}), encoding="utf-8")
+    monkeypatch.setattr(group, "_CONF", str(conf))
+
+
+def test_the_shipped_ads_follow_the_rules():
+    """リポジトリに入れた広告は、決まりを守っている（2026-12-07 モゲチェックから）。"""
     from src import group
     with open(os.path.join(ROOT, "group_offers.json"), encoding="utf-8") as f:
-        assert json.load(f)["offers"] == []
-    assert not group.enabled()
+        shipped = json.load(f)["offers"]
+    keys = [o["key"] for o in shipped]
+    assert len(keys) == len(set(keys))
+    for o in shipped:
+        assert o["category"] in group.CATEGORIES, o["key"]
+        assert o["url"].startswith("https://"), o["key"]
+        assert not (o.get("pixel") or "") or o["pixel"].startswith("https://")
+        assert (o.get("advertiser") or "").strip(), o["key"]
+        text = o["name"] + (o.get("note") or "")
+        assert not any(ch.isdigit() for ch in text), o["key"]
+        for word in ("おすすめ", "No.1", "最適", "おトク", "お得", "最安", "審査に通"):
+            assert word not in text, (o["key"], word)
+    assert len(group.offers()) == len(shipped)
 
 
-def test_without_ads_nothing_shows():
+def test_the_pixel_sits_only_on_the_service_page(tmp_path, monkeypatch):
+    """表示計測の画像は分野のページのカードにだけ。本体の導線には置かない。"""
+    from src import group
+    conf = tmp_path / "offers.json"
+    conf.write_text(json.dumps({"offers": [dict(OFFERS[1], pixel="https://example.com/px?id=2")]}),
+                    encoding="utf-8")
+    monkeypatch.setattr(group, "_CONF", str(conf))
+    h = _client().get("/services/loan").get_data(as_text=True)
+    assert '<img src="https://example.com/px?id=2" width="1" height="1"' in h
+    for place in ("result", "finance", "land"):
+        assert "example.com/px" not in group.bridge(place)
+    assert "example.com/px" not in _client().get("/services").get_data(as_text=True)
+
+
+def test_the_privacy_policy_tells_about_ad_measurement():
+    h = _client().get("/privacy").get_data(as_text=True)
+    assert "広告が表示されたときと、リンクが押されたときに" in h
+    assert "診断の画面には、この計測を置いていません" in h
+
+
+def test_without_ads_nothing_shows(off):
     c = _client()
     for url in ("/services", "/services/chumon", "/services/loan", "/go/anything"):
         assert c.get(url).status_code == 404, url

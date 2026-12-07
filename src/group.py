@@ -14,6 +14,9 @@
   特定の保険会社や銀行を勧める文は書かない。
 - 本体からの導線は、点数の説明より下に、小さく置く。「広告を含みます」と書く。
 - 外へ出るリンクは /go/<key> を通して件数だけ数える。誰が押したかは残さない。
+- ASPの表示計測の画像（pixel）は、住まいのサービスの分野のページのカードにだけ
+  置く。本体の画面（結果・資金計画・土地）の導線には置かない。プライバシー
+  ポリシーに、表示のときにも配信事業者が計測することを書いてある（2026-12-07）。
 - 広告のリンク（https）が1つも設定されていない分野のページは出さない（404）。
   全部が未設定なら、入口のページも導線も出ない。
 
@@ -194,8 +197,12 @@ def offer_card(o: dict, place: str = "page") -> str:
     note = f"<p>{esc(o['note'])}</p>" if (o.get("note") or "").strip() else ""
     adv = (f"<p style=\"font-size:12px;color:#5E6670\">広告主：{esc(o['advertiser'])}</p>"
            if (o.get("advertiser") or "").strip() else "")
+    px = (o.get("pixel") or "").strip()
+    pixel = (f'<img src="{esc(px)}" width="1" height="1" alt="" '
+             'style="position:absolute;width:1px;height:1px;border:0">'
+             if px.startswith("https://") else "")
     return (f"<div class=\"gcard\"><h3><span class=\"gad\">広告</span>"
             f"{esc(o['name'])}</h3>{note}"
             f"<a class=\"gbtn\" href=\"/go/{esc(o['key'])}?from={p}\" "
             "rel=\"sponsored nofollow noopener\" target=\"_blank\">"
-            f"{esc(o['name'])}のサイトへ（広告）</a>{adv}</div>")
+            f"{esc(o['name'])}のサイトへ（広告）</a>{adv}{pixel}</div>")
