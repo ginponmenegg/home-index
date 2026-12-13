@@ -122,6 +122,9 @@
  "kubun-shoyuho-kaisei-2026": {
   "title": "区分所有法の改正（2026年4月施行）で、中古マンションの何が変わったか。総会は出席者で決まります"
  },
+ "kuriage-hensai-kikan-tanshuku-keigen": {
+  "title": "繰上返済は期間短縮型か返済額軽減型か。3,000万円で比べた利息の差と、住宅ローン控除が止まる条件"
+ },
  "kyokai-ekkyo-kounyu": {
   "title": "境界標がない・越境がある土地を買う前に。筆界と所有権の境は別、隣の枝は条件付きで切れる"
  },
@@ -152,11 +155,17 @@
  "naiken-checklist-chuko-mansion": {
   "title": "中古マンションの内見で見る場所。部屋より先に、共用部を見ます"
  },
+ "naisui-hanran-usui-shussui": {
+  "title": "内水氾濫（雨水出水）の浸水想定区域。川から離れていても浸水する場所と、この診断が見ていないこと"
+ },
  "nakai-gyousha-ni-kiku-koto": {
   "title": "不動産屋に聞くことリスト。1枚の書類を頼むほうが、10個の質問より早い"
  },
  "nouchi-maizou-bunkazai-chakkou": {
   "title": "地目が畑の土地、埋蔵文化財包蔵地の土地。買っても着工できない期間を農地法と文化財保護法で見る"
+ },
+ "pair-loan-shunyu-gassan-rentai-saimu": {
+  "title": "ペアローン・収入合算・連帯債務の違い。住宅ローン控除を誰が使えるかと、持分の決め方"
  },
  "sankaidate-boka-koudo-chiku": {
   "title": "その土地に3階建ては建つか。低層地域の10m、北側斜線と高度地区、日影、準防火地域の順に見る"
