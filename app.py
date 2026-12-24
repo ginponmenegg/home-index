@@ -4441,6 +4441,22 @@ _GUIDE_CSS = (
     '.cards li{border-top:1px solid #f0f2f5;padding:16px 0;margin:0}'
     '.cards li:first-child{border-top:none;padding-top:4px}'
     '.cards a{font-weight:700;font-size:16px;text-decoration:none;line-height:1.5}'
+    # 解説の一覧の分類は、押すと開く（2026-12-24）。90本近くを一列に並べると、
+    # 読みたい分類に辿り着く前に画面が尽きる。リンクはHTMLに残すので巡回は辿れる。
+    '.topic{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:#fff}'
+    '.topic>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;'
+    'align-items:center;justify-content:space-between;gap:12px}'
+    '.topic>summary::-webkit-details-marker{display:none}'
+    '.topic>summary h2{margin:0;font-size:17px;line-height:1.5}'
+    '.topic>summary .note{display:block;font-size:13px;color:#5f6773;margin-top:2px;'
+    'line-height:1.6}'
+    '.topic>summary::after{content:"＋";flex:none;font-size:18px;color:#14395C;'
+    'font-weight:700}'
+    '.topic[open]>summary::after{content:"－"}'
+    '.topic>summary:hover h2{color:#14395C}'
+    '.topic .cards{padding:0 16px 6px;border-top:1px solid #f0f2f5}'
+    '.newest .cards li{padding:10px 0}'
+    '.newest .cards a{font-size:15px}'
     '.logo-img{height:64px;width:auto;max-width:100%;display:block}'
     + BRAND_CSS)
 
@@ -4612,16 +4628,35 @@ def guide_index():
 
     # 公開順に一列だと、増えるほど読みたいものに辿り着けない。
     # 点数の話を知りたい人と、災害の区域を調べたい人は別のものを探している。
+    # 分類は閉じておき、押すと開く（2026-12-24。一覧が長すぎた）。
+    topics = guides.by_topic()
     groups = "".join(
+        f'<details class="topic" id="t{i}"><summary><div>'
         f'<h2>{html.escape(title)}</h2>'
-        f'<p class="sub" style="margin:0 0 4px">{html.escape(note)}'
-        f'（{len(items)}本）</p>'
-        f'<ul class="cards">{"".join(_item(g) for g in items)}</ul>'
-        for title, note, items in guides.by_topic())
+        f'<span class="note">{html.escape(note)}（{len(items)}本）</span>'
+        f'</div></summary>'
+        f'<ul class="cards">{"".join(_item(g) for g in items)}</ul></details>'
+        for i, (title, note, items) in enumerate(topics, 1))
+    newest = sorted(guides.all_guides(), key=lambda g: g.published,
+                    reverse=True)[:5]
+    latest = "".join(
+        f'<li><a href="/guide/{g.slug}">{html.escape(g.title)}</a>'
+        f'<p class="meta" style="margin:4px 0 0">{g.published}</p></li>'
+        for g in newest)
+    total = len(guides.all_guides())
     body = ('<h1>解説</h1>'
             '<p class="sub">診断で使っている数字の根拠を、記事で解説しています。'
             '出典は本文に明記します。</p>'
-            f'{groups}')
+            f'<section class="newest"><h2>新しい記事</h2>'
+            f'<ul class="cards">{latest}</ul></section>'
+            f'<p class="sub" style="margin:22px 0 4px">全{total}本を分類しています。'
+            '分類を押すと、記事の一覧が開きます。</p>'
+            f'{groups}'
+            # 分類へのリンク（/guide#t3）で来た人には、その分類を開いて見せる。
+            '<script>(function(){try{var h=location.hash.slice(1);'
+            'var d=h&&document.getElementById(h);'
+            'if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}'
+            '}catch(e){}})();</script>')
     return _guide_shell(
         "解説", "住宅の購入判断に必要な公的データの読み方を、"
                 "出典を示して解説します。HOME INDEX の診断で使っている数字の根拠です。",

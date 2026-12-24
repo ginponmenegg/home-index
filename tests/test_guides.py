@@ -832,7 +832,9 @@ def test_the_index_shows_the_topics_and_keeps_every_article():
     import re
     h = _client().get("/guide").get_data(as_text=True)
     heads = re.findall(r"<h2[^>]*>([^<]+)</h2>", h)
-    assert heads == [t for t, _n, _s in guides.TOPICS]
+    # 先頭は新しい記事の5本。そのあとに分類（押すと開く、2026-12-24）。
+    assert heads == ["新しい記事"] + [t for t, _n, _s in guides.TOPICS]
+    assert h.count('<details class="topic"') == len(guides.TOPICS)
     links = set(re.findall(r'href="/guide/([a-z0-9-]+)"', h))
     assert links >= {g.slug for g in guides.all_guides()}, "一覧から落ちた記事がある"
 
@@ -1068,3 +1070,27 @@ def test_the_shape_article_matches_the_land_scoring():
     half = ls.ROAD_PARTS["接道長さ"] / 2
     assert f"合わせて{ls.SHAPE_DEDUCT['flag'] + half:.0f}点" in body
     assert "施行令3条" in body and "付表6" in body
+
+
+# ---- 2026-12-24 住宅取得等資金の贈与（令和9年度税制改正大綱） ----------------
+
+def test_the_gift_article_says_the_outline_is_not_law_yet():
+    g = guides.by_slug("jutaku-shutoku-shikin-zouyo-hikazei")
+    text = g.lead + g.body
+    assert "大綱は法律ではありません" in g.lead
+    # いまの条文と、大綱の出どころを両方書く
+    assert "租税特別措置法第70条の2" in text
+    assert "令和8年12月18日 自由民主党・日本維新の会" in text
+    # 大綱の数字（本文 p.54）
+    for n in ("1,500万円", "1,200万円", "700万円"):
+        assert n in text
+    # 資金計画は贈与税を計算していない。計算しているように書かない
+    assert "贈与税と、この特例の要件は計算していません" in text
+
+
+def test_the_guide_index_folds_each_topic():
+    h = _client().get("/guide").get_data(as_text=True)
+    assert "新しい記事" in h
+    # 閉じていてもリンクはHTMLにある（巡回が辿れる）
+    assert "<details class=\"topic\" open" not in h
+    assert h.count("<summary>") == len(guides.TOPICS)
